@@ -21,6 +21,10 @@ plugin/
 
 Modificar un plugin es editar esos archivos. No hace falta programar.
 
+## Instalar desde Claude Desktop
+
+En Claude Desktop, con su cuenta de la API: **Personalización → Plugins → Descubrir → Agregar** y el repositorio de GitHub `benjov/taller-mcp-inegi`. Aparece el marketplace `taller-cide` con los seis plugins (original y solución de cada caso). En la terminal: `claude plugin marketplace add benjov/taller-mcp-inegi`.
+
 ## Cómo correr un caso
 
 Necesitan **Claude Code** y su clave de la API de Claude en `ANTHROPIC_API_KEY` (Claude Code les pregunta la primera vez si quieren usarla: digan que sí). Lo que hagan se cobra en su cuenta de la API: agreguen `--model haiku` a cada comando `claude` para gastar menos.

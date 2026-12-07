@@ -1,0 +1,64 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "taller-cide",
+  "description": "Taller CIDE (7-dic-2026): tres casos para modificar plugins de Anthropic, con datos de ejemplo.",
+  "owner": {
+    "name": "Taller CIDE · Norma+"
+  },
+  "plugins": [
+    {
+      "name": "caso-competencia",
+      "displayName": "Caso Competencia · original",
+      "source": "./casos/competencia/plugin",
+      "description": "Copia sin modificar del plugin de Anthropic (law-student · case-brief). Pruébenlo tal cual antes de modificarlo.",
+      "author": {
+        "name": "Anthropic (Apache-2.0)"
+      }
+    },
+    {
+      "name": "caso-competencia-solucion",
+      "displayName": "Caso Competencia · solución",
+      "source": "./casos/competencia/solucion",
+      "description": "Versión modificada en el taller (skill ficha-resolucion): español, ontología mexicana y reglas de evidencia.",
+      "author": {
+        "name": "Taller CIDE · Norma+"
+      }
+    },
+    {
+      "name": "caso-regulacion",
+      "displayName": "Caso Regulación · original",
+      "source": "./casos/regulacion/plugin",
+      "description": "Copia sin modificar del plugin de Anthropic (regulatory-legal · policy-diff). Pruébenlo tal cual antes de modificarlo.",
+      "author": {
+        "name": "Anthropic (Apache-2.0)"
+      }
+    },
+    {
+      "name": "caso-regulacion-solucion",
+      "displayName": "Caso Regulación · solución",
+      "source": "./casos/regulacion/solucion",
+      "description": "Versión modificada en el taller (skill brecha-normativa): español, ontología mexicana y reglas de evidencia.",
+      "author": {
+        "name": "Taller CIDE · Norma+"
+      }
+    },
+    {
+      "name": "caso-datos-inegi",
+      "displayName": "Caso Datos del INEGI · original",
+      "source": "./casos/datos-inegi/plugin",
+      "description": "Copia sin modificar del plugin de Anthropic (data · explore-data). Pruébenlo tal cual antes de modificarlo.",
+      "author": {
+        "name": "Anthropic (Apache-2.0)"
+      }
+    },
+    {
+      "name": "caso-datos-inegi-solucion",
+      "displayName": "Caso Datos del INEGI · solución",
+      "source": "./casos/datos-inegi/solucion",
+      "description": "Versión modificada en el taller (skill explorar-denue): español, ontología mexicana y reglas de evidencia.",
+      "author": {
+        "name": "Taller CIDE · Norma+"
+      }
+    }
+  ]
+}
