@@ -1,0 +1,6 @@
+{
+  "name": "caso-regulacion",
+  "version": "1.0.0",
+  "description": "Taller CIDE: copia sin modificar del plugin regulatory-legal de anthropics/claude-for-legal (Apache-2.0), para practicar cómo se modifica.",
+  "author": {"name": "Anthropic (original); Taller CIDE · Norma+ (copia)"}
+}

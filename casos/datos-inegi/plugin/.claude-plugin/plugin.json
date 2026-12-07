@@ -1,0 +1,6 @@
+{
+  "name": "caso-datos-inegi",
+  "version": "1.0.0",
+  "description": "Taller CIDE: copia sin modificar del plugin data de anthropics/knowledge-work-plugins (Apache-2.0), para practicar cómo se modifica.",
+  "author": {"name": "Anthropic (original); Taller CIDE · Norma+ (copia)"}
+}

@@ -103,9 +103,9 @@ footer{font-size:14px;color:var(--mute)}
 <header class="band">
 <div class="wrap">
 <h1>Del documento al dato citable</h1>
-<p class="lede">Ontologías y servidores MCP para investigación, con Norma+ como caso de estudio. En una hora vemos por qué funcionan y cada quien sale con su propio servidor conectado a las API del INEGI.</p>
+<p class="lede">Ontologías y servidores MCP para investigación, con Norma+ como caso de estudio. En una hora vemos por qué funcionan, usamos los conectores que Claude ya trae y cada quien modifica un plugin para su trabajo.</p>
 <p class="meta">Taller CIDE · lunes 7 de diciembre de 2026 · Presenta Benjamín Oliva Vázquez, cofundador de <a href="https://normaplus.ai">Norma+</a></p>
-<p class="links"><a href="presentacion/">Ver la presentación</a><a href="servidor_inegi.py">Descargar servidor_inegi.py</a><a href="https://github.com/benjov/taller-mcp-inegi">Repositorio en GitHub</a></p>
+<p class="links"><a href="presentacion/">Ver la presentación</a><a href="casos.zip">Descargar los casos</a><a href="https://github.com/benjov/taller-mcp-inegi">Repositorio en GitHub</a></p>
 
 <div class="route" aria-label="La ruta de un dato en Norma+ y en su proyecto">
 <div class="heads"><div></div><div>Fuente</div><div>Ontología</div><div>Dato con cita</div><div>Herramienta</div><div>Respuesta</div></div>
@@ -116,39 +116,35 @@ footer{font-size:14px;color:var(--mute)}
 <div class="st n r4"><b>Conectores MCP</b><span>Buscar, calcular, historia procesal</span></div>
 <div class="st n r5 end"><b>Copiloto jurídico</b><span>Cada cifra enlazada a su párrafo</span></div>
 <div class="lane i">Su proyecto</div>
-<div class="st i r1"><b>DENUE y Banco de Indicadores</b><span>API públicas del INEGI</span></div>
-<div class="st i r2"><b>SCIAN, entidades, estratos</b><span>Claves válidas y cómo se anidan</span></div>
-<div class="st i r3"><b>Conteo con su consulta</b><span>Fuente, fecha y nota</span></div>
-<div class="st i r4"><b>servidor_inegi.py</b><span>286 líneas de Python</span></div>
-<div class="st i r5 end"><b>Claude</b><span>Pregunta en español, cifra auditable</span></div>
+<div class="st i r1"><b>Sus fuentes</b><span>Documentos o datos</span></div>
+<div class="st i r2"><b>Ontología</b><span>Campos y reglas en SKILL.md</span></div>
+<div class="st i r3"><b>Dato con evidencia</b><span>Página, cita o código</span></div>
+<div class="st i r4"><b>Plugin</b><span>Conectores y skills</span></div>
+<div class="st i r5 end"><b>Claude</b><span>Code o Desktop</span></div>
 </div>
 </div>
 </header>
 
 <nav aria-label="Secciones"><div class="wrap">
-<a href="#antes">Antes de empezar</a><a href="#agenda">Agenda</a><a href="#ontologia">Ontología</a><a href="#mcp">MCP</a><a href="#taller">Taller</a><a href="#ejercicios">Ejercicios</a><a href="#reglas">Cinco reglas</a>
+<a href="#antes">Antes de empezar</a><a href="#agenda">Agenda</a><a href="#ontologia">Ontología</a><a href="#mcp">MCP</a><a href="#taller">Taller</a><a href="#tarea">Tarea</a><a href="#reglas">Cinco reglas</a>
 </div></nav>
 
 <section class="band alt" id="antes">
 <div class="wrap two">
 <div>
-<h2>Antes de empezar: dos tokens y uv</h2>
-<p>Los tokens son gratuitos y llegan por correo en unos minutos. Pídanlos al inicio de la sesión, o antes.</p>
-<ol>
-<li><b>Token del DENUE:</b> <a href="https://www.inegi.org.mx/servicios/api_denue.html">inegi.org.mx/servicios/api_denue.html</a></li>
-<li><b>Token del Banco de Indicadores:</b> <a href="https://www.inegi.org.mx/servicios/api-indicadores/">inegi.org.mx/servicios/api-indicadores</a></li>
-<li><b>Claude Desktop</b> (la aplicación de escritorio) o <b>Claude Code</b>. La versión web de claude.ai no se conecta a servidores que corren en su computadora.</li>
-<li><b>uv</b>, que instala Python y las dependencias del servidor por ustedes.</li>
-</ol>
-<p class="note">Son dos tokens distintos: el del DENUE no sirve para los indicadores, y al revés.</p>
+<h2>Antes de empezar: Claude Code</h2>
+<p>Para el taller necesitan <b>Claude Code</b>, que funciona con su cuenta de Claude. Se instala con una línea y se abre con <code>claude</code> en la terminal; la primera vez les pide iniciar sesión.</p>
+<p>Si la instalación falla, sigan la demostración en pantalla y llévense los casos: todo está en esta página y en el repositorio.</p>
+<p class="note">Los tokens del INEGI solo hacen falta para la tarea.</p>
 </div>
-<div><div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-uv">Copiar</button></div><pre id="c-uv"><code># macOS o Linux
-curl -LsSf https://astral.sh/uv/install.sh | sh
-which uv        # copia esta ruta para la configuración
+<div><div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-cci">Copiar</button></div><pre id="c-cci"><code># macOS o Linux
+curl -fsSL https://claude.ai/install.sh | bash
 
 # Windows (PowerShell)
-powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
-where.exe uv</code></pre></div></div>
+irm https://claude.ai/install.ps1 | iex
+
+# Después, en cualquier carpeta
+claude</code></pre></div></div>
 </div>
 </section>
 
@@ -156,10 +152,10 @@ where.exe uv</code></pre></div></div>
 <div class="wrap two">
 <div>
 <h2>Una hora, cinco bloques</h2>
-<p>La primera mitad muestra el caso; la segunda, cada quien construye. Si la instalación falla, sigan la construcción en la pantalla y llévense el código: todo está en esta página.</p>
+<p>La primera mitad muestra el caso; la segunda, cada quien modifica un plugin con un caso a elegir. Construir su propio servidor MCP queda como tarea, con todo lo necesario en esta página.</p>
 <p class="note">Lo que no se muestra de Norma+: prompts, la taxonomía completa ni el pipeline de extracción. Se muestran los patrones, que son lo transferible.</p>
 </div>
-<ol class="agenda"><li><span class="t">0:00</span><div><b>El caso Norma+</b><p>De 4,600 resoluciones en texto libre a datos con cita. Qué se construyó y en qué orden.</p></div></li><li><span class="t">0:08</span><div><b>Ontología</b><p>Por qué no se puede contar sobre texto libre. La cadena procesal en Norma+ y el SCIAN en el INEGI.</p></div></li><li><span class="t">0:20</span><div><b>MCP en vivo</b><p>La misma pregunta sin herramientas y con ellas. Norma+ y Norma+ Econ, que trabaja sobre el DENUE.</p></div></li><li><span class="t">0:32</span><div><b>Taller</b><p>Su propio servidor MCP del INEGI: instalar, conectar, preguntar y agregar una herramienta o un indicador.</p></div></li><li><span class="t">0:52</span><div><b>Cierre</b><p>Cinco reglas para llevar a su investigación. Preguntas.</p></div></li></ol>
+<ol class="agenda"><li><span class="t">0:00</span><div><b>El caso Norma+</b><p>De 4,600 resoluciones en texto libre a datos con cita. Qué se construyó y en qué orden.</p></div></li><li><span class="t">0:08</span><div><b>Ontología</b><p>Por qué no se puede contar sobre texto libre. La cadena procesal en Norma+ y el SCIAN en el INEGI.</p></div></li><li><span class="t">0:20</span><div><b>MCP en vivo</b><p>La misma pregunta sin herramientas y con ellas. Norma+ y Norma+ Econ, que trabaja sobre el DENUE.</p></div></li><li><span class="t">0:32</span><div><b>Taller</b><p>El directorio de conectores y un plugin de Anthropic modificado para su trabajo, con un caso a elegir.</p></div></li><li><span class="t">0:52</span><div><b>Cierre y tarea</b><p>Cinco reglas para su investigación, preguntas y la tarea: su propio servidor MCP.</p></div></li></ol>
 </div>
 </section>
 
@@ -180,7 +176,7 @@ where.exe uv</code></pre></div></div>
 </ol>
 <p>Sin esa relación, el mismo asunto se cuenta dos veces y la multa que se reporta puede no ser la vigente. Con ella, la herramienta lo resuelve sola:</p>
 <div class="figs">
-<div class="fig"><strong>MXN 7.63 M</strong><span>multa promedio en concentraciones no notificadas</span></div>
+<div class="fig"><strong>7.63&nbsp;M</strong><span>pesos de multa promedio en concentraciones no notificadas</span></div>
 <div class="fig"><strong>35 de 37</strong><span>asuntos con el dato; 2 quedan fuera</span></div>
 <div class="fig"><strong>4</strong><span>resoluciones en cumplimiento excluidas para no contar doble</span></div>
 </div>
@@ -235,11 +231,63 @@ where.exe uv</code></pre></div></div>
 
 <section class="band alt" id="taller">
 <div class="wrap">
-<h2>Taller: su servidor MCP del INEGI</h2>
-<p>Un solo archivo con cuatro herramientas: <code>ontologia</code>, <code>buscar_establecimientos</code>, <code>contar_establecimientos</code> y <code>serie_indicador</code>. uv instala las dependencias la primera vez que se ejecuta.</p>
+<h2>Taller: conectores y un plugin modificado</h2>
+<p>No vamos a programar. Vamos a usar lo que Claude ya trae, el directorio de conectores y los plugins de código abierto de Anthropic, y a modificar un plugin para su trabajo.</p>
 <ol class="steps" style="margin-top:22px">
+<li><h3>Exploren el directorio de conectores</h3>
+<p>En Claude: <b>Configuración → Conectores → Explorar</b>. Revisen la categoría Legal y busquen uno de su área. Conéctenlo y pregúntenle algo que solo ese conector pueda contestar. Casi todo lo que hay es de EE. UU.: ese hueco es justo el que llena Norma+ para México.</p>
+</li>
+<li><h3>Descarguen los casos</h3>
+<p>Tres casos, cada uno con un plugin original de Anthropic, datos, un <code>LEEME.md</code> con el reto y la solución.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-casos">Copiar</button></div><pre id="c-casos"><code># macOS o Linux
+curl -LO https://benjov.github.io/taller-mcp-inegi/casos.zip
+unzip casos.zip &amp;&amp; cd casos
+
+# Windows (PowerShell)
+curl.exe -LO https://benjov.github.io/taller-mcp-inegi/casos.zip
+Expand-Archive casos.zip -DestinationPath . ; cd casos</code></pre></div>
+</li>
+<li><h3>Elijan un caso</h3>
+<table class="tpl stack">
+<thead><tr><th>Caso</th><th>Para quién</th><th>Plugin original</th><th>Datos</th></tr></thead>
+<tbody>
+<tr><td data-l="Caso"><a href="https://github.com/benjov/taller-mcp-inegi/tree/main/casos/competencia">competencia</a></td><td data-l="Para quién">Derecho, competencia económica</td><td data-l="Plugin">law-student · case-brief</td><td data-l="Datos">3 resoluciones ficticias COFECE y PJF, con su ficha correcta</td></tr>
+<tr><td data-l="Caso"><a href="https://github.com/benjov/taller-mcp-inegi/tree/main/casos/regulacion">regulacion</a></td><td data-l="Para quién">Políticas públicas, derecho administrativo</td><td data-l="Plugin">regulatory-legal · policy-diff</td><td data-l="Datos">Lineamientos de IA y una política interna, ficticios</td></tr>
+<tr><td data-l="Caso"><a href="https://github.com/benjov/taller-mcp-inegi/tree/main/casos/datos-inegi">datos-inegi</a></td><td data-l="Para quién">Economía, datos</td><td data-l="Plugin">data · explore-data</td><td data-l="Datos">645 establecimientos reales del DENUE en Coyoacán</td></tr>
+</tbody>
+</table>
+</li>
+<li><h3>Prueben, modifiquen y evalúen</h3>
+<p>Dentro de la carpeta del caso, abran Claude Code con el plugin original y sigan su <code>LEEME.md</code>:</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-run">Copiar</button></div><pre id="c-run"><code>cd competencia                 # o regulacion, o datos-inegi
+claude --plugin-dir plugin     # el plugin original
+
+# dentro de Claude Code (los comandos exactos están en cada LEEME.md)
+/caso-competencia:case-brief datos/R2_COFECE_CNT_farmacias.pdf</code></pre></div>
+<p>Para modificarlo, edítenlo a mano o pídanselo a Claude Code, por ejemplo: <q>Modifica plugin/skills/case-brief/SKILL.md para que haga la ficha de una resolución mexicana, con página y cita en cada campo.</q> Después de cada cambio, salgan con <code>/exit</code> y vuelvan a entrar. Si se atoran, <code>claude --plugin-dir solucion</code> carga la versión modificada.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="tarea">
+<div class="wrap">
+<span class="tag">Tarea</span>
+<h2>Su propio servidor MCP del INEGI</h2>
+<p>Un solo archivo con cuatro herramientas: <code>ontologia</code>, <code>buscar_establecimientos</code>, <code>contar_establecimientos</code> y <code>serie_indicador</code>. Necesitan uv y dos tokens gratuitos del INEGI. El reto: agréguenle una herramienta para su investigación, con su cita y su nota.</p>
+<ol class="steps" style="margin-top:22px">
+<li><h3>Tokens y uv</h3>
+<p><b>Token del DENUE:</b> <a href="https://www.inegi.org.mx/servicios/api_denue.html">inegi.org.mx/servicios/api_denue.html</a> · <b>Token del Banco de Indicadores:</b> <a href="https://www.inegi.org.mx/servicios/api-indicadores/">inegi.org.mx/servicios/api-indicadores</a>. Son distintos: uno no sirve para la otra API.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-uv">Copiar</button></div><pre id="c-uv"><code># macOS o Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+which uv        # copia esta ruta para la configuración
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+where.exe uv</code></pre></div>
+</li>
 <li><h3>Descarguen el servidor</h3>
-<p>Un comando crea la carpeta <code>taller_inegi</code> y descarga <code>servidor_inegi.py</code>. También pueden <a href="servidor_inegi.py">abrir el archivo</a> o copiarlo de aquí abajo.</p>
+<p>También pueden <a href="servidor_inegi.py">abrir el archivo</a>.</p>
 <div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-dl">Copiar</button></div><pre id="c-dl"><code># macOS o Linux
 mkdir -p ~/taller_inegi &amp;&amp; cd ~/taller_inegi
 curl -O https://benjov.github.io/taller-mcp-inegi/servidor_inegi.py
@@ -535,14 +583,20 @@ if __name__ == &quot;__main__&quot;:
         mcp.run()
 </code></pre></div></details>
 </li>
-<li><h3>Prueben sus tokens sin Claude</h3>
-<p>Deben ver tres renglones con <code>[ok]</code>. Un error de token aquí ahorra media hora de búsqueda después.</p>
+<li><h3>Prueben sus tokens</h3>
+<p>Deben ver tres renglones con <code>[ok]</code>.</p>
 <div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-pr">Copiar</button></div><pre id="c-pr"><code>cd ~/taller_inegi
 INEGI_TOKEN_DENUE=tu-token INEGI_TOKEN_INDICADORES=tu-token \
   uv run servidor_inegi.py --probar</code></pre></div>
 </li>
-<li><h3>Conéctenlo a Claude Desktop</h3>
-<p>En Claude Desktop: Configuración → Desarrollador → Editar configuración. Peguen esto con sus rutas y sus tokens, guarden y <b>cierren y vuelvan a abrir la aplicación</b>. En Windows las rutas van con doble diagonal invertida, como <code>C:\\Users\\TU_USUARIO\\...</code>.</p>
+<li><h3>Conéctenlo</h3>
+<p>Con Claude Code:</p>
+<div class="code"><div class="codebar"><span>Terminal · Claude Code</span><button type="button" class="copy" data-target="c-cc">Copiar</button></div><pre id="c-cc"><code>claude mcp add inegi \
+  -e INEGI_TOKEN_DENUE=tu-token-denue \
+  -e INEGI_TOKEN_INDICADORES=tu-token-indicadores \
+  -- uv run ~/taller_inegi/servidor_inegi.py</code></pre></div>
+<details><summary>Con Claude Desktop</summary>
+<p>Configuración → Desarrollador → Editar configuración. Peguen esto con sus rutas y sus tokens, guarden y cierren y vuelvan a abrir la aplicación. En Windows, las rutas van con doble diagonal invertida.</p>
 <div class="code"><div class="codebar"><span>claude_desktop_config.json</span><button type="button" class="copy" data-target="c-cfg">Copiar</button></div><pre id="c-cfg"><code>{
   &quot;mcpServers&quot;: {
     &quot;inegi&quot;: {
@@ -554,47 +608,14 @@ INEGI_TOKEN_DENUE=tu-token INEGI_TOKEN_INDICADORES=tu-token \
       }
     }
   }
-}</code></pre></div>
-<details><summary>Con Claude Code, en lugar de Claude Desktop</summary><div class="code"><div class="codebar"><span>Terminal · Claude Code</span><button type="button" class="copy" data-target="c-cc">Copiar</button></div><pre id="c-cc"><code>claude mcp add inegi \
-  -e INEGI_TOKEN_DENUE=tu-token-denue \
-  -e INEGI_TOKEN_INDICADORES=tu-token-indicadores \
-  -- uv run ~/taller_inegi/servidor_inegi.py</code></pre></div></details>
+}</code></pre></div></details>
+<p>O usen la solución del caso <code>datos-inegi</code>, que ya lo trae en su <code>.mcp.json</code>.</p>
 </li>
 <li><h3>Pregúntenle</h3>
 <ul class="prompts"><li><span>Prueba de conexión</span><q>¿Qué herramientas del INEGI tienes disponibles? Muéstrame la ontología.</q><button type="button" class="copy small" data-text="¿Qué herramientas del INEGI tienes disponibles? Muéstrame la ontología.">Copiar</button></li><li><span>DENUE por zona</span><q>¿Cuántas escuelas hay a 1 km del Zócalo? Desglósalas por clase de actividad y por estrato.</q><button type="button" class="copy small" data-text="¿Cuántas escuelas hay a 1 km del Zócalo? Desglósalas por clase de actividad y por estrato.">Copiar</button></li><li><span>DENUE por entidad</span><q>Compara el número de farmacias con y sin minisúper en la Ciudad de México, Jalisco y Nuevo León.</q><button type="button" class="copy small" data-text="Compara el número de farmacias con y sin minisúper en la Ciudad de México, Jalisco y Nuevo León.">Copiar</button></li><li><span>Indicadores</span><q>Dame la serie de población total nacional y dime de qué años son los datos.</q><button type="button" class="copy small" data-text="Dame la serie de población total nacional y dime de qué años son los datos.">Copiar</button></li><li><span>Error a propósito</span><q>Dame la tasa de desocupación de Oaxaca.</q><button type="button" class="copy small" data-text="Dame la tasa de desocupación de Oaxaca.">Copiar</button></li></ul>
-<p class="note" style="margin-top:10px">La última pregunta falla a propósito: la desocupación no está en la ontología. Observen si Claude lo dice o inventa una cifra.</p>
+<p class="note" style="margin-top:10px">La última pregunta falla a propósito: la desocupación no está en la ontología. ¿Claude lo dice o inventa una cifra?</p>
 </li>
 </ol>
-</div>
-</section>
-
-<section class="band" id="ejercicios">
-<div class="wrap two">
-<div>
-<span class="tag">Con código</span>
-<h2>Amplíen su servidor</h2>
-<ol>
-<li><b>Agreguen un indicador.</b> Busquen la clave de uno de su investigación en el <a href="https://www.inegi.org.mx/app/indicadores/">Banco de Indicadores</a> y súmenlo a <code>"indicadores"</code> en la ontología. Reinicien Claude y pídanle la serie.</li>
-<li><b>Agreguen una herramienta.</b> Pídanle a Claude Code: «Agrega a servidor_inegi.py una herramienta <code>distribucion_por_estrato(actividad, area)</code> que llame a Cuantificar con cada estrato del 1 al 7 y devuelva los conteos y el porcentaje, con la misma cita y nota que las demás».</li>
-<li><b>Háganle una pregunta de su trabajo</b> y revisen la consulta que devolvió: ¿la repetirían igual en su artículo?</li>
-</ol>
-</div>
-<div>
-<span class="tag n">Sin código</span>
-<h2>Diseñen la ontología de su proyecto</h2>
-<p>Para quien trabaja con sentencias, leyes, expedientes o entrevistas. Llenen esto para su corpus; es el primer paso de lo que hizo Norma+.</p>
-<table class="tpl stack">
-<thead><tr><th>Pregunta</th><th>Ejemplo en Norma+</th></tr></thead>
-<tbody>
-<tr><td data-l="Pregunta">Unidad de análisis</td><td data-l="Ejemplo">El asunto, no el documento</td></tr>
-<tr><td data-l="Pregunta">Entidades</td><td data-l="Ejemplo">Autoridad, agente económico, mercado, juzgado</td></tr>
-<tr><td data-l="Pregunta">Relaciones</td><td data-l="Ejemplo">Impugna, revisa, cumple</td></tr>
-<tr><td data-l="Pregunta">Atributos con fuente</td><td data-l="Ejemplo">Multa, fecha, sentido; con página</td></tr>
-<tr><td data-l="Pregunta">Qué contaría doble</td><td data-l="Ejemplo">Resoluciones en cumplimiento</td></tr>
-<tr><td data-l="Pregunta">Primera pregunta a contestar</td><td data-l="Ejemplo">¿Cuánto tarda un asunto hasta su resolución final?</td></tr>
-</tbody>
-</table>
-</div>
 </div>
 </section>
 

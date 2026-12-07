@@ -1,0 +1,6 @@
+{
+  "name": "caso-regulacion-solucion",
+  "version": "1.0.0",
+  "description": "Taller CIDE: versión modificada (skill brecha-normativa) de un plugin de Anthropic (Apache-2.0).",
+  "author": {"name": "Taller CIDE · Norma+, a partir de un plugin de Anthropic"}
+}

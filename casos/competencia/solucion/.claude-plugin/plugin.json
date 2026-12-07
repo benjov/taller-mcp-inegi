@@ -1,0 +1,6 @@
+{
+  "name": "caso-competencia-solucion",
+  "version": "1.0.0",
+  "description": "Taller CIDE: versión modificada (skill ficha-resolucion) de un plugin de Anthropic (Apache-2.0).",
+  "author": {"name": "Taller CIDE · Norma+, a partir de un plugin de Anthropic"}
+}

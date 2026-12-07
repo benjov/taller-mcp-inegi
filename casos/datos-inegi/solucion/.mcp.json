@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "inegi": {
+      "command": "uv",
+      "args": ["run", "${CLAUDE_PLUGIN_ROOT}/servidor_inegi.py"],
+      "env": {
+        "INEGI_TOKEN_DENUE": "${INEGI_TOKEN_DENUE}",
+        "INEGI_TOKEN_INDICADORES": "${INEGI_TOKEN_INDICADORES}"
+      }
+    }
+  }
+}
