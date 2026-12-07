@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller CIDE · Norma+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Open+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE  cuaderno de taller: sobrio, preciso, para investigadores
+   IDEA   la ruta de un dato, de documento a respuesta citable, como en los decks de Norma+ (D34)
+   PICTURE dos carriles paralelos: Norma+ arriba, su proyecto con el INEGI abajo, mismas cinco estaciones
+   COLOUR crema y tinta de Norma+, azul para Norma+, naranja para lo que construyen ellos
+   TYPE   Source Serif 4 para títulos, Open Sans para texto, JetBrains Mono para código
+   LAYOUT título arriba, ruta a todo el ancho; abajo bandas: agenda, ontología, MCP, taller, reglas */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ef,#141922);--alt:light-dark(#ebe7de,#1b2230);--card:light-dark(#fffdf8,#1f2735);--line:light-dark(#d9d4c8,#334055);--ink:light-dark(#1d2635,#e9e6df);--mute:light-dark(#5a6170,#a7adb9);--blue:light-dark(#2e6a8e,#7fb4d6);--orange:light-dark(#b8501a,#e8894f);--codebg:light-dark(#1d2635,#0d1118);--codeink:#e9e6df}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--alt)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.lede{font-size:18px;color:var(--mute);margin-top:14px;max-width:62ch}
+.meta{margin-top:10px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;text-decoration:none}
+.links a:first-child{background:var(--blue);border-color:var(--blue);color:#fff}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding:12px max(5vw,16px);white-space:nowrap}
+nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;flex:none}
+nav a:hover{color:var(--blue)}
+@media(max-width:900px){nav{position:static}}
+.route{margin-top:30px;display:grid;grid-template-columns:150px repeat(5,minmax(0,1fr));gap:10px 0}
+.lane{font-weight:700;font-size:15px;align-self:center;padding-right:12px}
+.lane.n{color:var(--blue)}.lane.i{color:var(--orange)}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-right:22px}
+.st::after{content:"";position:absolute;right:-22px;top:50%;width:22px;border-top:2px solid var(--c)}
+.st:last-child::after,.st.end::after{display:none}
+.st b{display:block;font-size:15px}.st span{font-size:14px;color:var(--mute)}
+.st.n{--c:var(--blue);border-top:4px solid var(--blue)}.st.i{--c:var(--orange);border-top:4px solid var(--orange)}
+.heads{display:contents}.heads div{font-size:13px;color:var(--mute);font-weight:600;padding:0 0 2px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row}.heads,.lane{display:none}.st{margin:0 6px 0 0}.st::after{display:none}.st.i{margin:0 0 0 6px}.route .st.n{grid-column:1}.route .st.i{grid-column:2}.r1{grid-row:2}.r2{grid-row:3}.r3{grid-row:4}.r4{grid-row:5}.r5{grid-row:6}.route::before{content:"Norma+";color:var(--blue);font-weight:700;grid-row:1;grid-column:1}.route::after{content:"Su proyecto";color:var(--orange);font-weight:700;grid-row:1;grid-column:2}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.agenda{list-style:none;padding:0;margin:0}
+.agenda li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.agenda .t{font-family:"Source Serif 4",serif;font-size:26px;font-weight:700;color:var(--blue);white-space:nowrap;line-height:1.1}
+.agenda p{margin:2px 0 0;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.chain{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:0}
+.chain li{position:relative;padding:8px 0 8px 26px}
+.chain li::before{content:"";position:absolute;left:6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:10px;top:25px;bottom:-9px;border-left:2px solid var(--c)}
+.chain code{font-family:"JetBrains Mono",monospace;font-size:14px;font-weight:600}
+.cn{--c:var(--blue)}.ci{--c:var(--orange)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:14px 0}
+.fig{background:var(--alt);border-radius:10px;padding:12px 14px}
+.fig strong{display:block;font-family:"Source Serif 4",serif;font-size:clamp(24px,3vw,32px);line-height:1.1;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.prompts{list-style:none;padding:0;margin:0}
+.prompts li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.prompts span{font-weight:600;font-size:15px}
+.prompts q{quotes:none;font-style:italic}
+@media(max-width:600px){.prompts li{grid-template-columns:minmax(0,1fr) auto}.prompts span{grid-column:1/-1}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 26px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:grid;place-items:center}
+.code{margin:12px 0;border-radius:10px;overflow:hidden;background:var(--codebg)}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:color-mix(in srgb,var(--codebg) 80%,#fff 20%);color:var(--codeink);font:600 13px "JetBrains Mono",monospace}
+pre{margin:0;padding:14px;overflow-x:auto;max-height:520px;color:var(--codeink);font:13.5px/1.5 "JetBrains Mono",monospace}
+details pre{max-height:640px}
+button.copy{font:600 14px "Open Sans",sans-serif;min-height:36px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.copy:hover{border-color:var(--blue)}
+button.copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.copy.small{min-height:44px}
+.codebar button.copy{background:transparent;color:var(--codeink);border-color:#56627a}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.rules b{display:block;font-family:"Source Serif 4",serif;font-size:19px;margin-bottom:4px}
+.tpl{width:100%;border-collapse:collapse;font-size:15px}
+.tpl th,.tpl td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+.tpl th{font-weight:700}
+.tpl td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;background:var(--orange);margin-bottom:8px}
+.tag.n{background:var(--blue)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px}.stack td::before{content:attr(data-l);font-weight:700}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>Del documento al dato citable</h1>
+<p class="lede">Ontologías y servidores MCP para investigación, con Norma+ como caso de estudio. En una hora vemos por qué funcionan y cada quien sale con su propio servidor conectado a las API del INEGI.</p>
+<p class="meta">Taller CIDE · lunes 7 de diciembre de 2026 · Presenta Benjamín Oliva Vázquez, cofundador de <a href="https://normaplus.ai">Norma+</a></p>
+<p class="links"><a href="presentacion/">Ver la presentación</a><a href="servidor_inegi.py">Descargar servidor_inegi.py</a><a href="https://github.com/benjov/taller-mcp-inegi">Repositorio en GitHub</a></p>
+
+<div class="route" aria-label="La ruta de un dato en Norma+ y en su proyecto">
+<div class="heads"><div></div><div>Fuente</div><div>Ontología</div><div>Dato con cita</div><div>Herramienta</div><div>Respuesta</div></div>
+<div class="lane n">Norma+</div>
+<div class="st n r1"><b>Resoluciones</b><span>CFC, COFECE, PJF; más de 4,600</span></div>
+<div class="st n r2"><b>Taxonomía</b><span>Criterios, tipos de asunto, cadena procesal</span></div>
+<div class="st n r3"><b>Ficha por expediente</b><span>Multa, plazos, sentido; página y cita</span></div>
+<div class="st n r4"><b>Conectores MCP</b><span>Buscar, calcular, historia procesal</span></div>
+<div class="st n r5 end"><b>Copiloto jurídico</b><span>Cada cifra enlazada a su párrafo</span></div>
+<div class="lane i">Su proyecto</div>
+<div class="st i r1"><b>DENUE y Banco de Indicadores</b><span>API públicas del INEGI</span></div>
+<div class="st i r2"><b>SCIAN, entidades, estratos</b><span>Claves válidas y cómo se anidan</span></div>
+<div class="st i r3"><b>Conteo con su consulta</b><span>Fuente, fecha y nota</span></div>
+<div class="st i r4"><b>servidor_inegi.py</b><span>286 líneas de Python</span></div>
+<div class="st i r5 end"><b>Claude</b><span>Pregunta en español, cifra auditable</span></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+<a href="#antes">Antes de empezar</a><a href="#agenda">Agenda</a><a href="#ontologia">Ontología</a><a href="#mcp">MCP</a><a href="#taller">Taller</a><a href="#ejercicios">Ejercicios</a><a href="#reglas">Cinco reglas</a>
+</div></nav>
+
+<section class="band alt" id="antes">
+<div class="wrap two">
+<div>
+<h2>Antes de empezar: dos tokens y uv</h2>
+<p>Los tokens son gratuitos y llegan por correo en unos minutos. Pídanlos al inicio de la sesión, o antes.</p>
+<ol>
+<li><b>Token del DENUE:</b> <a href="https://www.inegi.org.mx/servicios/api_denue.html">inegi.org.mx/servicios/api_denue.html</a></li>
+<li><b>Token del Banco de Indicadores:</b> <a href="https://www.inegi.org.mx/servicios/api-indicadores/">inegi.org.mx/servicios/api-indicadores</a></li>
+<li><b>Claude Desktop</b> (la aplicación de escritorio) o <b>Claude Code</b>. La versión web de claude.ai no se conecta a servidores que corren en su computadora.</li>
+<li><b>uv</b>, que instala Python y las dependencias del servidor por ustedes.</li>
+</ol>
+<p class="note">Son dos tokens distintos: el del DENUE no sirve para los indicadores, y al revés.</p>
+</div>
+<div><div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-uv">Copiar</button></div><pre id="c-uv"><code># macOS o Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+which uv        # copia esta ruta para la configuración
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;
+where.exe uv</code></pre></div></div>
+</div>
+</section>
+
+<section class="band" id="agenda">
+<div class="wrap two">
+<div>
+<h2>Una hora, cinco bloques</h2>
+<p>La primera mitad muestra el caso; la segunda, cada quien construye. Si la instalación falla, sigan la construcción en la pantalla y llévense el código: todo está en esta página.</p>
+<p class="note">Lo que no se muestra de Norma+: prompts, la taxonomía completa ni el pipeline de extracción. Se muestran los patrones, que son lo transferible.</p>
+</div>
+<ol class="agenda"><li><span class="t">0:00</span><div><b>El caso Norma+</b><p>De 4,600 resoluciones en texto libre a datos con cita. Qué se construyó y en qué orden.</p></div></li><li><span class="t">0:08</span><div><b>Ontología</b><p>Por qué no se puede contar sobre texto libre. La cadena procesal en Norma+ y el SCIAN en el INEGI.</p></div></li><li><span class="t">0:20</span><div><b>MCP en vivo</b><p>La misma pregunta sin herramientas y con ellas. Norma+ y Norma+ Econ, que trabaja sobre el DENUE.</p></div></li><li><span class="t">0:32</span><div><b>Taller</b><p>Su propio servidor MCP del INEGI: instalar, conectar, preguntar y agregar una herramienta o un indicador.</p></div></li><li><span class="t">0:52</span><div><b>Cierre</b><p>Cinco reglas para llevar a su investigación. Preguntas.</p></div></li></ol>
+</div>
+</section>
+
+<section class="band alt" id="ontologia">
+<div class="wrap">
+<h2>Una ontología decide qué se puede contar</h2>
+<p>Una ontología es el acuerdo explícito sobre qué cosas existen en un dominio, cómo se llaman y cómo se relacionan. Sobre texto libre un modelo puede resumir; sobre una ontología puede contar, comparar y citar. Ustedes ya usan varias: el SCIAN, el Marco Geoestadístico, la clasificación de delitos del SESNSP.</p>
+<div class="two" style="margin-top:18px">
+<div class="panel">
+<span class="tag n">Norma+</span>
+<h3>La cadena procesal</h3>
+<p>Una resolución no es un documento aislado: puede impugnarse, revisarse y volver a emitirse.</p>
+<ol class="chain cn">
+<li>Resolución de la autoridad (COFECE, CFC, CNA)</li>
+<li>Amparo ante un juzgado especializado</li>
+<li>Revisión en un tribunal colegiado</li>
+<li>Nueva resolución en cumplimiento</li>
+</ol>
+<p>Sin esa relación, el mismo asunto se cuenta dos veces y la multa que se reporta puede no ser la vigente. Con ella, la herramienta lo resuelve sola:</p>
+<div class="figs">
+<div class="fig"><strong>MXN 7.63 M</strong><span>multa promedio en concentraciones no notificadas</span></div>
+<div class="fig"><strong>35 de 37</strong><span>asuntos con el dato; 2 quedan fuera</span></div>
+<div class="fig"><strong>4</strong><span>resoluciones en cumplimiento excluidas para no contar doble</span></div>
+</div>
+<p class="note">Conector de Norma+, consulta del 6-dic-2026. Mediana: MXN 2.5 millones. El cálculo mezcla 32 asuntos de la COFECE y 5 de la CNA, y la herramienta lo declara.</p>
+</div>
+<div class="panel">
+<span class="tag">INEGI</span>
+<h3>La jerarquía del SCIAN</h3>
+<p>Cada nivel agrega al anterior. Elegir el nivel es elegir la pregunta.</p>
+<ol class="chain ci">
+<li><code>46</code> Comercio al por menor</li>
+<li><code>464</code> Artículos para el cuidado de la salud</li>
+<li><code>4641</code> rama · <code>46411</code> subrama</li>
+<li><code>464111</code> sin minisúper · <code>464112</code> con minisúper</li>
+</ol>
+<p>Y la unidad de medida también cambia la respuesta. Farmacias a 1 km del centro de Coyoacán:</p>
+<div class="figs">
+<div class="fig"><strong>20</strong><span>establecimientos de 17 agentes</span></div>
+<div class="fig"><strong>650</strong><span>IHH contando establecimientos</span></div>
+<div class="fig"><strong>1,394</strong><span>IHH con personal estimado por estrato</span></div>
+</div>
+<p class="note">Norma+ Econ sobre el DENUE, consulta del 6-dic-2026. Es un tamizaje: el DENUE no tiene ventas y no define un mercado relevante.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="mcp">
+<div class="wrap two">
+<div>
+<h2>MCP: el contrato entre el modelo y sus datos</h2>
+<p>El Model Context Protocol es un estándar abierto para que un modelo use herramientas externas. Un servidor MCP declara qué herramientas tiene, qué parámetros reciben y qué devuelven. El modelo decide cuándo llamarlas; el servidor hace el trabajo y responde con datos.</p>
+<p>Para investigación, la ventaja es la división del trabajo: el modelo entiende la pregunta en español y redacta la respuesta; el cálculo vive en código que ustedes controlan, versionan y pueden auditar.</p>
+<p>En la demo hacemos la misma pregunta dos veces. Sin herramientas, Claude responde con lo que recuerda y sin fuente. Con el conector, llama a la herramienta, recibe el resultado con su denominador y lo cita.</p>
+</div>
+<div class="panel">
+<h3>Lo que devuelve una herramienta bien diseñada</h3>
+<table class="tpl stack">
+<thead><tr><th>Campo</th><th>Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td data-l="Campo">resultado</td><td data-l="Para qué sirve">La cifra, calculada en el servidor</td></tr>
+<tr><td data-l="Campo">denominador</td><td data-l="Para qué sirve">Cuántos casos entraron y cuáles quedaron fuera</td></tr>
+<tr><td data-l="Campo">consulta</td><td data-l="Para qué sirve">La llamada exacta a la fuente, sin el token</td></tr>
+<tr><td data-l="Campo">cita</td><td data-l="Para qué sirve">Enlace listo para pegar en la respuesta</td></tr>
+<tr><td data-l="Campo">nota</td><td data-l="Para qué sirve">Alcance y advertencias metodológicas</td></tr>
+<tr><td data-l="Campo">como_presentar</td><td data-l="Para qué sirve">Instrucciones al modelo: qué no inferir</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="taller">
+<div class="wrap">
+<h2>Taller: su servidor MCP del INEGI</h2>
+<p>Un solo archivo con cuatro herramientas: <code>ontologia</code>, <code>buscar_establecimientos</code>, <code>contar_establecimientos</code> y <code>serie_indicador</code>. uv instala las dependencias la primera vez que se ejecuta.</p>
+<ol class="steps" style="margin-top:22px">
+<li><h3>Descarguen el servidor</h3>
+<p>Un comando crea la carpeta <code>taller_inegi</code> y descarga <code>servidor_inegi.py</code>. También pueden <a href="servidor_inegi.py">abrir el archivo</a> o copiarlo de aquí abajo.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-dl">Copiar</button></div><pre id="c-dl"><code># macOS o Linux
+mkdir -p ~/taller_inegi &amp;&amp; cd ~/taller_inegi
+curl -O https://benjov.github.io/taller-mcp-inegi/servidor_inegi.py
+
+# Windows (PowerShell)
+mkdir $HOME\taller_inegi; cd $HOME\taller_inegi
+curl.exe -O https://benjov.github.io/taller-mcp-inegi/servidor_inegi.py</code></pre></div>
+<details><summary>Ver el código completo (286 líneas)</summary><div class="code"><div class="codebar"><span>servidor_inegi.py</span><button type="button" class="copy" data-target="c-srv">Copiar</button></div><pre id="c-srv"><code># /// script
+# requires-python = &quot;&gt;=3.10&quot;
+# dependencies = [&quot;mcp&gt;=2,&lt;3&quot;, &quot;httpx&gt;=0.27&quot;]
+# ///
+&quot;&quot;&quot;Servidor MCP mínimo sobre las API del INEGI (DENUE e Indicadores).
+
+Taller CIDE · Norma+ como caso de estudio. Material libre para uso académico.
+
+Tres ideas de diseño, las mismas que usa Norma+:
+  1. La herramienta calcula; el modelo no. Los conteos y resúmenes salen de aquí.
+  2. Cada respuesta trae su fuente, la consulta exacta (sin token) y una nota metodológica.
+  3. Una ontología pequeña (SCIAN, entidades, estratos, indicadores) le dice al modelo
+     qué claves existen, para que no las invente.
+
+Tokens (gratuitos, se piden con un correo):
+  DENUE:        https://www.inegi.org.mx/servicios/api_denue.html
+  Indicadores:  https://www.inegi.org.mx/servicios/api-indicadores/
+Se pasan como variables de entorno INEGI_TOKEN_DENUE e INEGI_TOKEN_INDICADORES.
+
+Ejecutar:  uv run servidor_inegi.py          (uv instala mcp y httpx solo)
+      o:   pip install &quot;mcp&gt;=2,&lt;3&quot; httpx &amp;&amp; python servidor_inegi.py
+&quot;&quot;&quot;
+from __future__ import annotations
+
+import logging
+import os
+from collections import Counter
+from datetime import date
+
+import httpx
+from mcp.server.mcpserver import MCPServer  # en mcp 1.x se llamaba FastMCP
+
+DENUE = &quot;https://www.inegi.org.mx/app/api/denue/v1/consulta&quot;
+logging.getLogger(&quot;httpx&quot;).setLevel(logging.WARNING)  # no escribir el token en los registros
+INDICADORES = &quot;https://www.inegi.org.mx/app/api/indicadores/desarrolladores/jsonxml&quot;
+
+# ---------------------------------------------------------------------------
+# Ontología mínima. En Norma+ esta pieza es una taxonomía de cientos de nodos;
+# aquí basta con que el modelo sepa qué claves son válidas y cómo se anidan.
+# ---------------------------------------------------------------------------
+ONTOLOGIA = {
+    &quot;scian_sectores&quot;: {
+        &quot;11&quot;: &quot;Agricultura, cría y explotación de animales, aprovechamiento forestal, pesca y caza&quot;,
+        &quot;21&quot;: &quot;Minería&quot;,
+        &quot;22&quot;: &quot;Generación, transmisión y distribución de energía eléctrica, agua y gas&quot;,
+        &quot;23&quot;: &quot;Construcción&quot;,
+        &quot;31&quot;: &quot;Industrias manufactureras (31-33)&quot;,
+        &quot;43&quot;: &quot;Comercio al por mayor&quot;,
+        &quot;46&quot;: &quot;Comercio al por menor&quot;,
+        &quot;48&quot;: &quot;Transportes, correos y almacenamiento (48-49)&quot;,
+        &quot;51&quot;: &quot;Información en medios masivos&quot;,
+        &quot;52&quot;: &quot;Servicios financieros y de seguros&quot;,
+        &quot;53&quot;: &quot;Servicios inmobiliarios y de alquiler de bienes muebles e intangibles&quot;,
+        &quot;54&quot;: &quot;Servicios profesionales, científicos y técnicos&quot;,
+        &quot;55&quot;: &quot;Corporativos&quot;,
+        &quot;56&quot;: &quot;Servicios de apoyo a los negocios y manejo de residuos&quot;,
+        &quot;61&quot;: &quot;Servicios educativos&quot;,
+        &quot;62&quot;: &quot;Servicios de salud y de asistencia social&quot;,
+        &quot;71&quot;: &quot;Servicios de esparcimiento culturales y deportivos&quot;,
+        &quot;72&quot;: &quot;Servicios de alojamiento temporal y de preparación de alimentos y bebidas&quot;,
+        &quot;81&quot;: &quot;Otros servicios excepto actividades gubernamentales&quot;,
+        &quot;93&quot;: &quot;Actividades legislativas, gubernamentales, de impartición de justicia&quot;,
+    },
+    &quot;scian_niveles&quot;: &quot;sector 2 dígitos &gt; subsector 3 &gt; rama 4 &gt; subrama 5 &gt; clase 6. &quot;
+    &quot;Ejemplo: 46 comercio al por menor &gt; 464 salud &gt; 4641 &gt; 46411 &gt; &quot;
+    &quot;464111 farmacias sin minisúper / 464112 farmacias con minisúper.&quot;,
+    &quot;scian_clases_ejemplo&quot;: {
+        &quot;461110&quot;: &quot;Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas&quot;,
+        &quot;462111&quot;: &quot;Comercio al por menor en supermercados&quot;,
+        &quot;462112&quot;: &quot;Comercio al por menor en minisupers&quot;,
+        &quot;464111&quot;: &quot;Farmacias sin minisúper&quot;,
+        &quot;464112&quot;: &quot;Farmacias con minisúper&quot;,
+        &quot;468411&quot;: &quot;Comercio al por menor de gasolina y diesel&quot;,
+    },
+    &quot;entidades&quot;: {
+        &quot;01&quot;: &quot;Aguascalientes&quot;, &quot;02&quot;: &quot;Baja California&quot;, &quot;03&quot;: &quot;Baja California Sur&quot;,
+        &quot;04&quot;: &quot;Campeche&quot;, &quot;05&quot;: &quot;Coahuila&quot;, &quot;06&quot;: &quot;Colima&quot;, &quot;07&quot;: &quot;Chiapas&quot;,
+        &quot;08&quot;: &quot;Chihuahua&quot;, &quot;09&quot;: &quot;Ciudad de México&quot;, &quot;10&quot;: &quot;Durango&quot;, &quot;11&quot;: &quot;Guanajuato&quot;,
+        &quot;12&quot;: &quot;Guerrero&quot;, &quot;13&quot;: &quot;Hidalgo&quot;, &quot;14&quot;: &quot;Jalisco&quot;, &quot;15&quot;: &quot;México&quot;,
+        &quot;16&quot;: &quot;Michoacán&quot;, &quot;17&quot;: &quot;Morelos&quot;, &quot;18&quot;: &quot;Nayarit&quot;, &quot;19&quot;: &quot;Nuevo León&quot;,
+        &quot;20&quot;: &quot;Oaxaca&quot;, &quot;21&quot;: &quot;Puebla&quot;, &quot;22&quot;: &quot;Querétaro&quot;, &quot;23&quot;: &quot;Quintana Roo&quot;,
+        &quot;24&quot;: &quot;San Luis Potosí&quot;, &quot;25&quot;: &quot;Sinaloa&quot;, &quot;26&quot;: &quot;Sonora&quot;, &quot;27&quot;: &quot;Tabasco&quot;,
+        &quot;28&quot;: &quot;Tamaulipas&quot;, &quot;29&quot;: &quot;Tlaxcala&quot;, &quot;30&quot;: &quot;Veracruz&quot;, &quot;31&quot;: &quot;Yucatán&quot;,
+        &quot;32&quot;: &quot;Zacatecas&quot;,
+    },
+    &quot;area_geografica_denue&quot;: &quot;0 = país; 2 dígitos = entidad; 5 = entidad + municipio &quot;
+    &quot;(p. ej. 09015 Cuauhtémoc); 9 = localidad. Varias separadas por coma.&quot;,
+    &quot;estratos_denue&quot;: {
+        &quot;1&quot;: &quot;0 a 5 personas&quot;, &quot;2&quot;: &quot;6 a 10&quot;, &quot;3&quot;: &quot;11 a 30&quot;, &quot;4&quot;: &quot;31 a 50&quot;,
+        &quot;5&quot;: &quot;51 a 100&quot;, &quot;6&quot;: &quot;101 a 250&quot;, &quot;7&quot;: &quot;251 y más&quot;,
+    },
+    # EJERCICIO: agrega aquí los indicadores de tu investigación. El identificador
+    # se obtiene en el Constructor de consultas del INEGI (Banco de Indicadores o BIE).
+    &quot;indicadores&quot;: {
+        &quot;1002000001&quot;: {&quot;nombre&quot;: &quot;Población total&quot;, &quot;fuente&quot;: &quot;BISE&quot;},
+    },
+    &quot;lugares_ejemplo&quot;: {
+        &quot;Santa Fe, CDMX&quot;: {&quot;latitud&quot;: 19.366, &quot;longitud&quot;: -99.262},
+        &quot;Zócalo, CDMX&quot;: {&quot;latitud&quot;: 19.4326, &quot;longitud&quot;: -99.1332},
+        &quot;Coyoacán centro, CDMX&quot;: {&quot;latitud&quot;: 19.35, &quot;longitud&quot;: -99.162},
+    },
+}
+
+mcp = MCPServer(
+    &quot;inegi&quot;,
+    instructions=(
+        &quot;Consultas al DENUE y al Banco de Indicadores del INEGI. Reglas: &quot;
+        &quot;1) Llama a `ontologia` si no conoces una clave SCIAN, de entidad o de indicador; no inventes claves. &quot;
+        &quot;2) No calcules cifras por tu cuenta: usa lo que devuelven las herramientas. &quot;
+        &quot;3) Acompaña cada cifra con la `cita` y la `nota` que trae la respuesta. &quot;
+        &quot;4) El DENUE cuenta establecimientos, no ventas ni empleo exacto: dilo. &quot;
+        &quot;5) Si falta un dato o la herramienta da error, dilo; no lo rellenes.&quot;
+    ),
+)
+
+
+class ErrorINEGI(Exception):
+    pass
+
+
+def _token(variable: str) -&gt; str:
+    valor = os.environ.get(variable, &quot;&quot;).strip()
+    if not valor:
+        raise ErrorINEGI(f&quot;Falta la variable de entorno {variable} con tu token del INEGI.&quot;)
+    return valor
+
+
+def _consultar(url: str, token: str) -&gt; object:
+    &quot;&quot;&quot;GET a la API. El INEGI responde 200 aun con errores, así que se revisa el cuerpo.&quot;&quot;&quot;
+    try:
+        r = httpx.get(url, timeout=40, follow_redirects=True)
+    except httpx.HTTPError as e:
+        raise ErrorINEGI(&quot;No se pudo conectar con el INEGI: &quot; + str(e).replace(token, &quot;[TU_TOKEN]&quot;)) from e
+    texto = r.text.strip().replace(token, &quot;[TU_TOKEN]&quot;)
+    if r.status_code != 200:
+        raise ErrorINEGI(f&quot;El INEGI respondió {r.status_code}: {texto[:200]}&quot;)
+    if &quot;no autorizado&quot; in texto[:80].lower():
+        raise ErrorINEGI(&quot;Token no válido. Revisa que copiaste el token correcto para esta API.&quot;)
+    try:
+        datos = r.json()
+    except ValueError:
+        raise ErrorINEGI(f&quot;Respuesta no reconocida del INEGI: {texto[:200]}&quot;)
+    if isinstance(datos, str):
+        raise ErrorINEGI(datos)
+    if isinstance(datos, list) and datos and isinstance(datos[0], str):
+        raise ErrorINEGI(&quot;; &quot;.join(datos))
+    return datos
+
+
+def _sin_token(url: str, token: str) -&gt; str:
+    return url.replace(token, &quot;[TU_TOKEN]&quot;)
+
+
+def _error(e: Exception) -&gt; dict:
+    return {&quot;error&quot;: str(e), &quot;como_presentar&quot;: &quot;Explica el error; no inventes el dato que faltó.&quot;}
+
+
+@mcp.tool()
+def ontologia() -&gt; dict:
+    &quot;&quot;&quot;Claves válidas: sectores y clases SCIAN, entidades, estratos del DENUE, indicadores
+    conocidos y lugares de ejemplo con coordenadas. Llamar primero si no conoces una clave.&quot;&quot;&quot;
+    return ONTOLOGIA
+
+
+@mcp.tool()
+def buscar_establecimientos(que: str, latitud: float, longitud: float, radio_m: int = 500) -&gt; dict:
+    &quot;&quot;&quot;Establecimientos del DENUE en un radio (máximo 5,000 m) alrededor de un punto.
+    `que`: palabras a buscar (p. ej. &quot;farmacia&quot;, &quot;escuela&quot;) o &quot;todos&quot;.
+    Devuelve el total, conteos por clase de actividad y por estrato, y hasta 15 ejemplos.&quot;&quot;&quot;
+    try:
+        token = _token(&quot;INEGI_TOKEN_DENUE&quot;)
+        radio = max(1, min(int(radio_m), 5000))
+        url = f&quot;{DENUE}/Buscar/{que.strip() or &#x27;todos&#x27;}/{latitud},{longitud}/{radio}/{token}&quot;
+        filas = _consultar(url, token) or []
+    except ErrorINEGI as e:
+        return _error(e)
+    filas = [f for f in filas if isinstance(f, dict)] if isinstance(filas, list) else []
+    hoy = date.today().isoformat()
+    return {
+        &quot;total_establecimientos&quot;: len(filas),
+        &quot;por_clase_actividad&quot;: dict(Counter(f.get(&quot;Clase_actividad&quot;, &quot;&quot;) for f in filas).most_common(10)),
+        &quot;por_estrato&quot;: dict(Counter(f.get(&quot;Estrato&quot;, &quot;&quot;) for f in filas).most_common()),
+        &quot;ejemplos&quot;: [
+            {k: f.get(k) for k in (&quot;Id&quot;, &quot;Nombre&quot;, &quot;Clase_actividad&quot;, &quot;Estrato&quot;, &quot;Calle&quot;, &quot;Latitud&quot;, &quot;Longitud&quot;)}
+            for f in filas[:15]
+        ],
+        &quot;consulta&quot;: _sin_token(url, token),
+        &quot;cita&quot;: f&quot;[INEGI, DENUE, consulta del {hoy}](https://www.inegi.org.mx/app/mapa/denue/)&quot;,
+        &quot;nota&quot;: &quot;El DENUE registra establecimientos, no ventas. El estrato es un rango de personal &quot;
+        &quot;ocupado. La búsqueda por palabra es literal: revisa que las clases encontradas sean las que buscabas.&quot;,
+    }
+
+
+@mcp.tool()
+def contar_establecimientos(actividad: str = &quot;0&quot;, area: str = &quot;0&quot;, estrato: str = &quot;0&quot;) -&gt; dict:
+    &quot;&quot;&quot;Cuenta establecimientos del DENUE por actividad SCIAN (2 a 6 dígitos; 0 = todas),
+    área geográfica (0 = país, 2 dígitos entidad, 5 municipio, 9 localidad) y estrato
+    (0 = todos, 1 a 7). Acepta varias claves separadas por coma en actividad y área.&quot;&quot;&quot;
+    try:
+        token = _token(&quot;INEGI_TOKEN_DENUE&quot;)
+        url = f&quot;{DENUE}/Cuantificar/{actividad}/{area}/{estrato}/{token}&quot;
+        filas = _consultar(url, token) or []
+    except ErrorINEGI as e:
+        return _error(e)
+    if isinstance(filas, dict):
+        filas = [filas]
+    filas = [f for f in filas if isinstance(f, dict)] if isinstance(filas, list) else []
+    renglones = [
+        {&quot;actividad&quot;: f.get(&quot;AE&quot;), &quot;area&quot;: f.get(&quot;AG&quot;), &quot;total&quot;: int(float(f.get(&quot;Total&quot;) or 0))}
+        for f in filas
+    ]
+    hoy = date.today().isoformat()
+    return {
+        &quot;renglones&quot;: renglones,
+        &quot;suma&quot;: sum(r[&quot;total&quot;] for r in renglones),
+        &quot;consulta&quot;: _sin_token(url, token),
+        &quot;cita&quot;: f&quot;[INEGI, DENUE, consulta del {hoy}](https://www.inegi.org.mx/app/mapa/denue/)&quot;,
+        &quot;nota&quot;: &quot;Conteo de establecimientos activos en el DENUE a la fecha de consulta. &quot;
+        &quot;Si una clave se repite o se anida (p. ej. 46 y 464), la suma cuenta dos veces.&quot;,
+    }
+
+
+@mcp.tool()
+def serie_indicador(id_indicador: str, area: str = &quot;00&quot;, fuente: str = &quot;BISE&quot;,
+                    solo_reciente: bool = False, ultimos: int = 12) -&gt; dict:
+    &quot;&quot;&quot;Serie de un indicador del Banco de Indicadores del INEGI.
+    `id_indicador`: clave numérica (ver `ontologia` o el Constructor de consultas del INEGI).
+    `area`: &quot;00&quot; nacional; para otras áreas, la clave que muestra el Constructor de consultas.
+    `fuente`: &quot;BISE&quot; (Banco de Indicadores) o &quot;BIE&quot; (Banco de Información Económica).&quot;&quot;&quot;
+    try:
+        token = _token(&quot;INEGI_TOKEN_INDICADORES&quot;)
+        fuente = &quot;BIE&quot; if fuente.upper().startswith(&quot;BIE&quot;) else &quot;BISE&quot;
+        reciente = &quot;true&quot; if solo_reciente else &quot;false&quot;
+        url = (f&quot;{INDICADORES}/INDICATOR/{id_indicador}/es/{area}/{reciente}/&quot;
+               f&quot;{fuente}/2.0/{token}?type=json&quot;)
+        datos = _consultar(url, token)
+    except ErrorINEGI as e:
+        return _error(e)
+    series = (datos or {}).get(&quot;Series&quot;) or []
+    if not series:
+        return _error(ErrorINEGI(&quot;El INEGI no devolvió series para esa clave y área.&quot;))
+    s = series[0]
+    obs = []
+    for o in s.get(&quot;OBSERVATIONS&quot;) or []:
+        valor = o.get(&quot;OBS_VALUE&quot;)
+        obs.append({&quot;periodo&quot;: o.get(&quot;TIME_PERIOD&quot;),
+                    &quot;valor&quot;: float(valor) if valor not in (None, &quot;&quot;) else None})
+    obs.sort(key=lambda o: str(o[&quot;periodo&quot;]))
+    conocido = ONTOLOGIA[&quot;indicadores&quot;].get(str(id_indicador), {})
+    return {
+        &quot;indicador&quot;: id_indicador,
+        &quot;nombre&quot;: conocido.get(&quot;nombre&quot;, &quot;(no está en la ontología: agrégalo)&quot;),
+        &quot;observaciones&quot;: obs[-max(1, ultimos):],
+        &quot;total_observaciones&quot;: len(obs),
+        &quot;clave_unidad&quot;: s.get(&quot;UNIT&quot;),
+        &quot;clave_frecuencia&quot;: s.get(&quot;FREQ&quot;),
+        &quot;ultima_actualizacion&quot;: s.get(&quot;LASTUPDATE&quot;),
+        &quot;consulta&quot;: _sin_token(url, token),
+        &quot;cita&quot;: f&quot;[INEGI, Banco de Indicadores, indicador {id_indicador}]&quot;
+        &quot;(https://www.inegi.org.mx/app/indicadores/)&quot;,
+        &quot;nota&quot;: &quot;Unidad y frecuencia vienen como claves de catálogo (CL_UNIT, CL_FREQ). &quot;
+        &quot;Los valores son los publicados por el INEGI a la fecha de la consulta.&quot;,
+    }
+
+
+def _probar() -&gt; None:
+    &quot;&quot;&quot;Prueba rápida de los tokens sin Claude:  uv run servidor_inegi.py --probar&quot;&quot;&quot;
+    import json
+    pruebas = [
+        (&quot;DENUE, farmacias en la CDMX&quot;, lambda: contar_establecimientos(&quot;464111,464112&quot;, &quot;09&quot;)),
+        (&quot;DENUE, escuelas a 500 m del Zócalo&quot;, lambda: buscar_establecimientos(&quot;escuela&quot;, 19.4326, -99.1332, 500)),
+        (&quot;Indicadores, población total&quot;, lambda: serie_indicador(&quot;1002000001&quot;, ultimos=3)),
+    ]
+    for nombre, f in pruebas:
+        r = f()
+        estado = &quot;ERROR&quot; if &quot;error&quot; in r else &quot;ok&quot;
+        print(f&quot;[{estado}] {nombre}&quot;)
+        print(&quot;   &quot;, json.dumps(r, ensure_ascii=False)[:300])
+
+
+if __name__ == &quot;__main__&quot;:
+    import sys
+    if &quot;--probar&quot; in sys.argv:
+        _probar()
+    else:
+        mcp.run()
+</code></pre></div></details>
+</li>
+<li><h3>Prueben sus tokens sin Claude</h3>
+<p>Deben ver tres renglones con <code>[ok]</code>. Un error de token aquí ahorra media hora de búsqueda después.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-pr">Copiar</button></div><pre id="c-pr"><code>cd ~/taller_inegi
+INEGI_TOKEN_DENUE=tu-token INEGI_TOKEN_INDICADORES=tu-token \
+  uv run servidor_inegi.py --probar</code></pre></div>
+</li>
+<li><h3>Conéctenlo a Claude Desktop</h3>
+<p>En Claude Desktop: Configuración → Desarrollador → Editar configuración. Peguen esto con sus rutas y sus tokens, guarden y <b>cierren y vuelvan a abrir la aplicación</b>. En Windows las rutas van con doble diagonal invertida, como <code>C:\\Users\\TU_USUARIO\\...</code>.</p>
+<div class="code"><div class="codebar"><span>claude_desktop_config.json</span><button type="button" class="copy" data-target="c-cfg">Copiar</button></div><pre id="c-cfg"><code>{
+  &quot;mcpServers&quot;: {
+    &quot;inegi&quot;: {
+      &quot;command&quot;: &quot;/Users/TU_USUARIO/.local/bin/uv&quot;,
+      &quot;args&quot;: [&quot;run&quot;, &quot;/Users/TU_USUARIO/taller_inegi/servidor_inegi.py&quot;],
+      &quot;env&quot;: {
+        &quot;INEGI_TOKEN_DENUE&quot;: &quot;pega-aquí-tu-token-del-DENUE&quot;,
+        &quot;INEGI_TOKEN_INDICADORES&quot;: &quot;pega-aquí-tu-token-de-indicadores&quot;
+      }
+    }
+  }
+}</code></pre></div>
+<details><summary>Con Claude Code, en lugar de Claude Desktop</summary><div class="code"><div class="codebar"><span>Terminal · Claude Code</span><button type="button" class="copy" data-target="c-cc">Copiar</button></div><pre id="c-cc"><code>claude mcp add inegi \
+  -e INEGI_TOKEN_DENUE=tu-token-denue \
+  -e INEGI_TOKEN_INDICADORES=tu-token-indicadores \
+  -- uv run ~/taller_inegi/servidor_inegi.py</code></pre></div></details>
+</li>
+<li><h3>Pregúntenle</h3>
+<ul class="prompts"><li><span>Prueba de conexión</span><q>¿Qué herramientas del INEGI tienes disponibles? Muéstrame la ontología.</q><button type="button" class="copy small" data-text="¿Qué herramientas del INEGI tienes disponibles? Muéstrame la ontología.">Copiar</button></li><li><span>DENUE por zona</span><q>¿Cuántas escuelas hay a 1 km del Zócalo? Desglósalas por clase de actividad y por estrato.</q><button type="button" class="copy small" data-text="¿Cuántas escuelas hay a 1 km del Zócalo? Desglósalas por clase de actividad y por estrato.">Copiar</button></li><li><span>DENUE por entidad</span><q>Compara el número de farmacias con y sin minisúper en la Ciudad de México, Jalisco y Nuevo León.</q><button type="button" class="copy small" data-text="Compara el número de farmacias con y sin minisúper en la Ciudad de México, Jalisco y Nuevo León.">Copiar</button></li><li><span>Indicadores</span><q>Dame la serie de población total nacional y dime de qué años son los datos.</q><button type="button" class="copy small" data-text="Dame la serie de población total nacional y dime de qué años son los datos.">Copiar</button></li><li><span>Error a propósito</span><q>Dame la tasa de desocupación de Oaxaca.</q><button type="button" class="copy small" data-text="Dame la tasa de desocupación de Oaxaca.">Copiar</button></li></ul>
+<p class="note" style="margin-top:10px">La última pregunta falla a propósito: la desocupación no está en la ontología. Observen si Claude lo dice o inventa una cifra.</p>
+</li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="ejercicios">
+<div class="wrap two">
+<div>
+<span class="tag">Con código</span>
+<h2>Amplíen su servidor</h2>
+<ol>
+<li><b>Agreguen un indicador.</b> Busquen la clave de uno de su investigación en el <a href="https://www.inegi.org.mx/app/indicadores/">Banco de Indicadores</a> y súmenlo a <code>"indicadores"</code> en la ontología. Reinicien Claude y pídanle la serie.</li>
+<li><b>Agreguen una herramienta.</b> Pídanle a Claude Code: «Agrega a servidor_inegi.py una herramienta <code>distribucion_por_estrato(actividad, area)</code> que llame a Cuantificar con cada estrato del 1 al 7 y devuelva los conteos y el porcentaje, con la misma cita y nota que las demás».</li>
+<li><b>Háganle una pregunta de su trabajo</b> y revisen la consulta que devolvió: ¿la repetirían igual en su artículo?</li>
+</ol>
+</div>
+<div>
+<span class="tag n">Sin código</span>
+<h2>Diseñen la ontología de su proyecto</h2>
+<p>Para quien trabaja con sentencias, leyes, expedientes o entrevistas. Llenen esto para su corpus; es el primer paso de lo que hizo Norma+.</p>
+<table class="tpl stack">
+<thead><tr><th>Pregunta</th><th>Ejemplo en Norma+</th></tr></thead>
+<tbody>
+<tr><td data-l="Pregunta">Unidad de análisis</td><td data-l="Ejemplo">El asunto, no el documento</td></tr>
+<tr><td data-l="Pregunta">Entidades</td><td data-l="Ejemplo">Autoridad, agente económico, mercado, juzgado</td></tr>
+<tr><td data-l="Pregunta">Relaciones</td><td data-l="Ejemplo">Impugna, revisa, cumple</td></tr>
+<tr><td data-l="Pregunta">Atributos con fuente</td><td data-l="Ejemplo">Multa, fecha, sentido; con página</td></tr>
+<tr><td data-l="Pregunta">Qué contaría doble</td><td data-l="Ejemplo">Resoluciones en cumplimiento</td></tr>
+<tr><td data-l="Pregunta">Primera pregunta a contestar</td><td data-l="Ejemplo">¿Cuánto tarda un asunto hasta su resolución final?</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="reglas">
+<div class="wrap">
+<h2>Cinco reglas para llevarse</h2>
+<ol class="rules"><li><b>La herramienta calcula; el modelo conversa.</b> Conteos, promedios e índices salen del código, nunca de la memoria del modelo.</li><li><b>Cada cifra trae su fuente.</b> La respuesta incluye la cita y la consulta exacta, para que cualquiera la repita.</li><li><b>La ontología dice qué existe.</b> Claves válidas y cómo se anidan. Sin ella, el modelo inventa códigos plausibles.</li><li><b>Se declara la cobertura.</b> Qué se contó, qué quedó fuera y por qué: el denominador es parte del resultado.</li><li><b>Un faltante se dice, no se rellena.</b> Un error claro vale más que un número verosímil.</li></ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>Material libre para uso académico. Los datos del INEGI se consultan en vivo con el token de cada quien. Código y materiales: <a href="https://github.com/benjov/taller-mcp-inegi">github.com/benjov/taller-mcp-inegi</a>. Norma+: <a href="https://normaplus.ai">normaplus.ai</a>.</p>
+</div>
+</footer>
+
+<script>
+{
+  const ok = (b, t) => { const o = b.textContent; b.textContent = t; setTimeout(() => { b.textContent = o; }, 1500); };
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('button.copy');
+    if (!b) return;
+    const txt = b.dataset.text ?? document.getElementById(b.dataset.target)?.textContent ?? '';
+    try { await navigator.clipboard.writeText(txt); ok(b, 'Copiado'); }
+    catch (_) {
+      const pre = b.dataset.target ? document.getElementById(b.dataset.target) : null;
+      if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+      ok(b, 'Selecciona y copia');
+    }
+  });
+}
+</script>
+</body>
+</html>
