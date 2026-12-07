@@ -133,7 +133,7 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap two">
 <div>
 <h2>Antes de empezar: Claude Code</h2>
-<p>Para el taller necesitan <b>Claude Code</b>, que funciona con su cuenta de Claude. Se instala con una línea y se abre con <code>claude</code> en la terminal; la primera vez les pide iniciar sesión.</p>
+<p>Para el taller necesitan <b>Claude Code</b> y su <b>clave de la API de Claude</b>. Claude Code se instala con una línea y usa la clave si está en la variable <code>ANTHROPIC_API_KEY</code>; la primera vez les pregunta si quieren usarla: digan que sí. Lo que hagan se cobra en su cuenta de la API, así que usen <code>--model haiku</code>, el modelo más barato.</p>
 <p>Si la instalación falla, sigan la demostración en pantalla y llévense los casos: todo está en esta página y en el repositorio.</p>
 <p class="note">Los tokens del INEGI solo hacen falta para la tarea.</p>
 </div>
@@ -143,8 +143,11 @@ curl -fsSL https://claude.ai/install.sh | bash
 # Windows (PowerShell)
 irm https://claude.ai/install.ps1 | iex
 
+# Su clave de la API (Windows: $env:ANTHROPIC_API_KEY=&quot;sk-ant-...&quot;)
+export ANTHROPIC_API_KEY=sk-ant-...
+
 # Después, en cualquier carpeta
-claude</code></pre></div></div>
+claude --model haiku</code></pre></div></div>
 </div>
 </section>
 
@@ -155,7 +158,7 @@ claude</code></pre></div></div>
 <p>La primera mitad muestra el caso; la segunda, cada quien modifica un plugin con un caso a elegir. Construir su propio servidor MCP queda como tarea, con todo lo necesario en esta página.</p>
 <p class="note">Lo que no se muestra de Norma+: prompts, la taxonomía completa ni el pipeline de extracción. Se muestran los patrones, que son lo transferible.</p>
 </div>
-<ol class="agenda"><li><span class="t">0:00</span><div><b>El caso Norma+</b><p>De 4,600 resoluciones en texto libre a datos con cita. Qué se construyó y en qué orden.</p></div></li><li><span class="t">0:08</span><div><b>Ontología</b><p>Por qué no se puede contar sobre texto libre. La cadena procesal en Norma+ y el SCIAN en el INEGI.</p></div></li><li><span class="t">0:20</span><div><b>MCP en vivo</b><p>La misma pregunta sin herramientas y con ellas. Norma+ y Norma+ Econ, que trabaja sobre el DENUE.</p></div></li><li><span class="t">0:32</span><div><b>Taller</b><p>El directorio de conectores y un plugin de Anthropic modificado para su trabajo, con un caso a elegir.</p></div></li><li><span class="t">0:52</span><div><b>Cierre y tarea</b><p>Cinco reglas para su investigación, preguntas y la tarea: su propio servidor MCP.</p></div></li></ol>
+<ol class="agenda"><li><span class="t">0:00</span><div><b>El caso Norma+</b><p>De 4,600 resoluciones en texto libre a datos con cita. Qué se construyó y en qué orden.</p></div></li><li><span class="t">0:08</span><div><b>Ontología</b><p>Por qué no se puede contar sobre texto libre. La cadena procesal en Norma+ y el SCIAN en el INEGI.</p></div></li><li><span class="t">0:20</span><div><b>MCP en vivo</b><p>La misma pregunta sin herramientas y con ellas. Norma+ y Norma+ Econ, que trabaja sobre el DENUE.</p></div></li><li><span class="t">0:32</span><div><b>Taller</b><p>Un conector MCP desde la API y un plugin de Anthropic modificado para su trabajo, con un caso a elegir.</p></div></li><li><span class="t">0:52</span><div><b>Cierre y tarea</b><p>Cinco reglas para su investigación, preguntas y la tarea: su propio servidor MCP.</p></div></li></ol>
 </div>
 </section>
 
@@ -234,8 +237,13 @@ claude</code></pre></div></div>
 <h2>Taller: conectores y un plugin modificado</h2>
 <p>No vamos a programar. Vamos a usar lo que Claude ya trae, el directorio de conectores y los plugins de código abierto de Anthropic, y a modificar un plugin para su trabajo.</p>
 <ol class="steps" style="margin-top:22px">
-<li><h3>Exploren el directorio de conectores</h3>
-<p>En Claude: <b>Configuración → Conectores → Explorar</b>. Revisen la categoría Legal y busquen uno de su área. Conéctenlo y pregúntenle algo que solo ese conector pueda contestar. Casi todo lo que hay es de EE. UU.: ese hueco es justo el que llena Norma+ para México.</p>
+<li><h3>Un conector desde su código</h3>
+<p>La API de mensajes se conecta sola a un servidor MCP remoto con el parámetro <code>mcp_servers</code>: no tienen que escribir un cliente. El ejemplo usa <b>DeepWiki</b>, un servidor público sin credenciales que documenta repositorios de GitHub. Está en los casos como <a href="casos/conector_api.py">conector_api.py</a>.</p>
+<div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-api">Copiar</button></div><pre id="c-api"><code>cd casos
+pip install anthropic          # o: uv run conector_api.py
+python3 conector_api.py
+python3 conector_api.py &quot;¿Qué hace la skill policy-diff de anthropics/claude-for-legal?&quot;</code></pre></div>
+<p>Vean qué herramienta llamó Claude y cámbienle la pregunta. Límites: solo servidores remotos por HTTPS y solo herramientas. En Claude Code, lo mismo es <code>claude mcp add --transport http deepwiki https://mcp.deepwiki.com/mcp</code>.</p>
 </li>
 <li><h3>Descarguen los casos</h3>
 <p>Tres casos, cada uno con un plugin original de Anthropic, datos, un <code>LEEME.md</code> con el reto y la solución.</p>
@@ -260,11 +268,11 @@ Expand-Archive casos.zip -DestinationPath . ; cd casos</code></pre></div>
 <li><h3>Prueben, modifiquen y evalúen</h3>
 <p>Dentro de la carpeta del caso, abran Claude Code con el plugin original y sigan su <code>LEEME.md</code>:</p>
 <div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-run">Copiar</button></div><pre id="c-run"><code>cd competencia                 # o regulacion, o datos-inegi
-claude --plugin-dir plugin     # el plugin original
+claude --plugin-dir plugin --model haiku   # el plugin original
 
 # dentro de Claude Code (los comandos exactos están en cada LEEME.md)
 /caso-competencia:case-brief datos/R2_COFECE_CNT_farmacias.pdf</code></pre></div>
-<p>Para modificarlo, edítenlo a mano o pídanselo a Claude Code, por ejemplo: <q>Modifica plugin/skills/case-brief/SKILL.md para que haga la ficha de una resolución mexicana, con página y cita en cada campo.</q> Después de cada cambio, salgan con <code>/exit</code> y vuelvan a entrar. Si se atoran, <code>claude --plugin-dir solucion</code> carga la versión modificada.</p>
+<p>Si ya abrieron Claude Code con su clave, agreguen <code>--model haiku</code> a cada comando para gastar menos. Para modificarlo, edítenlo a mano o pídanselo a Claude Code, por ejemplo: <q>Modifica plugin/skills/case-brief/SKILL.md para que haga la ficha de una resolución mexicana, con página y cita en cada campo.</q> Después de cada cambio, salgan con <code>/exit</code> y vuelvan a entrar. Si se atoran, <code>claude --plugin-dir solucion</code> carga la versión modificada.</p>
 </li>
 </ol>
 </div>
@@ -595,7 +603,7 @@ INEGI_TOKEN_DENUE=tu-token INEGI_TOKEN_INDICADORES=tu-token \
   -e INEGI_TOKEN_DENUE=tu-token-denue \
   -e INEGI_TOKEN_INDICADORES=tu-token-indicadores \
   -- uv run ~/taller_inegi/servidor_inegi.py</code></pre></div>
-<details><summary>Con Claude Desktop</summary>
+<details><summary>Con Claude Desktop (si tienen cuenta de claude.ai)</summary>
 <p>Configuración → Desarrollador → Editar configuración. Peguen esto con sus rutas y sus tokens, guarden y cierren y vuelvan a abrir la aplicación. En Windows, las rutas van con doble diagonal invertida.</p>
 <div class="code"><div class="codebar"><span>claude_desktop_config.json</span><button type="button" class="copy" data-target="c-cfg">Copiar</button></div><pre id="c-cfg"><code>{
   &quot;mcpServers&quot;: {
@@ -609,7 +617,7 @@ INEGI_TOKEN_DENUE=tu-token INEGI_TOKEN_INDICADORES=tu-token \
     }
   }
 }</code></pre></div></details>
-<p>O usen la solución del caso <code>datos-inegi</code>, que ya lo trae en su <code>.mcp.json</code>.</p>
+<p>O usen la solución del caso <code>datos-inegi</code>, que ya lo trae en su <code>.mcp.json</code>. Para usarlo desde la API con <code>mcp_servers</code> tendrían que publicarlo en un servidor con HTTPS: es el siguiente paso, opcional.</p>
 </li>
 <li><h3>Pregúntenle</h3>
 <ul class="prompts"><li><span>Prueba de conexión</span><q>¿Qué herramientas del INEGI tienes disponibles? Muéstrame la ontología.</q><button type="button" class="copy small" data-text="¿Qué herramientas del INEGI tienes disponibles? Muéstrame la ontología.">Copiar</button></li><li><span>DENUE por zona</span><q>¿Cuántas escuelas hay a 1 km del Zócalo? Desglósalas por clase de actividad y por estrato.</q><button type="button" class="copy small" data-text="¿Cuántas escuelas hay a 1 km del Zócalo? Desglósalas por clase de actividad y por estrato.">Copiar</button></li><li><span>DENUE por entidad</span><q>Compara el número de farmacias con y sin minisúper en la Ciudad de México, Jalisco y Nuevo León.</q><button type="button" class="copy small" data-text="Compara el número de farmacias con y sin minisúper en la Ciudad de México, Jalisco y Nuevo León.">Copiar</button></li><li><span>Indicadores</span><q>Dame la serie de población total nacional y dime de qué años son los datos.</q><button type="button" class="copy small" data-text="Dame la serie de población total nacional y dime de qué años son los datos.">Copiar</button></li><li><span>Error a propósito</span><q>Dame la tasa de desocupación de Oaxaca.</q><button type="button" class="copy small" data-text="Dame la tasa de desocupación de Oaxaca.">Copiar</button></li></ul>

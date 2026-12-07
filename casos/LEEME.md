@@ -23,7 +23,7 @@ Modificar un plugin es editar esos archivos. No hace falta programar.
 
 ## Cómo correr un caso
 
-Necesitan **Claude Code**, que funciona con su cuenta de Claude:
+Necesitan **Claude Code** y su clave de la API de Claude en `ANTHROPIC_API_KEY` (Claude Code les pregunta la primera vez si quieren usarla: digan que sí). Lo que hagan se cobra en su cuenta de la API: agreguen `--model haiku` a cada comando `claude` para gastar menos.
 
 ```bash
 # macOS o Linux
@@ -45,3 +45,15 @@ Dentro de Claude Code, la skill se llama con `/<nombre-del-plugin>:<skill>`. Cad
 ## Origen y licencia
 
 Los plugins originales son de Anthropic: [anthropics/claude-for-legal](https://github.com/anthropics/claude-for-legal) (commit 4a6c651) y [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (commit 93a4bd1), con licencia Apache-2.0 (`LICENSE-APACHE-2.0.txt`). Las carpetas `plugin/` son copias sin cambios del contenido, salvo el nombre en `plugin.json`. Las carpetas `solucion/` son versiones modificadas para este taller, y cada `SKILL.md` lo declara.
+
+## Conector desde la API: `conector_api.py`
+
+Una sola llamada a la API de mensajes con el parámetro `mcp_servers`: Claude se conecta a DeepWiki (servidor MCP público, sin credenciales), elige la herramienta y contesta.
+
+```bash
+export ANTHROPIC_API_KEY=sk-ant-...
+pip install anthropic
+python3 conector_api.py "¿Qué hace la skill case-brief de anthropics/claude-for-legal?"
+```
+
+Solo funciona con servidores remotos por HTTPS y solo con herramientas. Para un servidor local, como el del INEGI de la tarea, usen Claude Code.
