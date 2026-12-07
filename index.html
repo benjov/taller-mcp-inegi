@@ -132,8 +132,8 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band alt" id="antes">
 <div class="wrap two">
 <div>
-<h2>Antes de empezar: Claude Code</h2>
-<p>Para el taller necesitan <b>Claude Desktop</b> con su cuenta de la API (Personalización → Plugins) y, para modificar los plugins, <b>Claude Code</b> con su <b>clave de la API de Claude</b>. Claude Code se instala con una línea y usa la clave si está en la variable <code>ANTHROPIC_API_KEY</code>; la primera vez les pregunta si quieren usarla: digan que sí. Lo que hagan se cobra en su cuenta de la API, así que usen <code>--model haiku</code>, el modelo más barato.</p>
+<h2>Antes de empezar: Claude Desktop</h2>
+<p>Para el taller necesitan <b>Claude Desktop</b> con su <b>cuenta de la API de Claude</b>: ahí están el directorio de plugins (Personalización → Plugins) y la pestaña de código, donde van a modificar las skills sin usar la terminal. Lo que hagan se cobra en su cuenta de la API: elijan <b>Haiku</b>, el modelo más barato.</p><p><b>Para quien ya usa la terminal</b>, Claude Code con su clave (opcional):</p>
 <p>Si la instalación falla, sigan la demostración en pantalla y llévense los casos: todo está en esta página y en el repositorio.</p>
 <p class="note">Los tokens del INEGI solo hacen falta para la tarea.</p>
 </div>
@@ -261,14 +261,25 @@ Expand-Archive casos.zip -DestinationPath . ; cd casos</code></pre></div>
 </tbody>
 </table>
 </li>
-<li><h3>Prueben, modifiquen y evalúen</h3>
-<p>Dentro de la carpeta del caso, abran Claude Code con el plugin original y sigan su <code>LEEME.md</code>:</p>
+<li><h3>Prueben, modifiquen y evalúen, sin terminal</h3>
+<p>En Claude Desktop, abran la <b>pestaña de código</b> (<code>&lt;/&gt;</code>), elijan la carpeta de su caso (por ejemplo, <code>casos/competencia</code>), confíen en ella y elijan <b>Haiku</b> en el selector de modelo. La skill original ya está en la carpeta, así que la pueden usar de inmediato:</p>
+<div class="code"><div class="codebar"><span>Claude Desktop · pestaña de código</span><button type="button" class="copy" data-target="c-uso">Copiar</button></div><pre id="c-uso"><code># competencia
+/case-brief datos/R2_COFECE_CNT_farmacias.pdf
+
+# regulacion
+/policy-diff Compara datos/lineamientos_ia_FICTICIOS_2026.md contra datos/politica_interna_ia_FICTICIA_2025.md
+
+# datos-inegi
+/explore-data datos/denue_coyoacan_farmacias_minisupers.xlsx</code></pre></div>
+<p>Para modificarla, pídanselo a Claude en la misma sesión, por ejemplo: <q>Modifica la skill case-brief de este proyecto para que haga la ficha de una resolución mexicana, con página y cita en cada campo.</q> Claude les pedirá permiso para editar el archivo (vive en <code>.claude/skills/</code>): <b>acepten</b>. Luego abran una sesión nueva en la misma carpeta (<b>Crear</b>) para que cargue la skill modificada, y evalúenla como dice el <code>LEEME.md</code> del caso. Si se atoran, instalen la <b>solución</b> de su caso desde el directorio de plugins.</p>
+<details><summary>Con terminal (para quien ya la usa)</summary>
 <div class="code"><div class="codebar"><span>Terminal</span><button type="button" class="copy" data-target="c-run">Copiar</button></div><pre id="c-run"><code>cd competencia                 # o regulacion, o datos-inegi
 claude --plugin-dir plugin --model haiku   # el plugin original
 
 # dentro de Claude Code (los comandos exactos están en cada LEEME.md)
 /caso-competencia:case-brief datos/R2_COFECE_CNT_farmacias.pdf</code></pre></div>
-<p>Si ya abrieron Claude Code con su clave, agreguen <code>--model haiku</code> a cada comando para gastar menos. Para modificarlo, edítenlo a mano o pídanselo a Claude Code, por ejemplo: <q>Modifica plugin/skills/case-brief/SKILL.md para que haga la ficha de una resolución mexicana, con página y cita en cada campo.</q> Después de cada cambio, salgan con <code>/exit</code> y vuelvan a entrar. Si se atoran, <code>claude --plugin-dir solucion</code> carga la versión modificada.</p>
+<p>En la terminal modifican <code>plugin/</code> directamente y recargan con <code>/exit</code> y el mismo comando.</p>
+</details>
 </li>
 <li><h3>Opcional</h3>
 <details><summary>Opcional, para quien programa: un conector desde su código</summary>

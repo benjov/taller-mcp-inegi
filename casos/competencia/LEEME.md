@@ -14,24 +14,30 @@ En `datos/` hay tres resoluciones **ficticias**, escritas con el formato de la C
 
 ## 1 · Pruébenlo tal cual (5 min)
 
-```bash
-cd competencia
-claude --plugin-dir plugin
-```
-
-Dentro de Claude Code:
+**En Claude Desktop, sin terminal.** Abran la pestaña de código (`</>`), elijan la carpeta `casos/competencia` y confíen en ella. Elijan Haiku en el selector de modelo para gastar menos. La skill original ya está en la carpeta (`.claude/skills/case-brief/`), así que escriban:
 
 ```
-/caso-competencia:case-brief datos/R2_COFECE_CNT_farmacias.pdf
+/case-brief datos/R2_COFECE_CNT_farmacias.pdf
 ```
 
 Observen: está en inglés, pensado para estudiantes de derecho de EE. UU., pide un perfil que no existe y tiene una regla dura de **no** hacer el resumen por ustedes. Es un buen plugin, para otro propósito.
 
+<details><summary>Con terminal (avanzado)</summary>
+
+```bash
+cd competencia
+claude --plugin-dir plugin --model haiku
+/caso-competencia:case-brief datos/R2_COFECE_CNT_farmacias.pdf
+```
+
+En la terminal pueden modificar `plugin/` y recargar con `/exit` y `claude --plugin-dir plugin`.
+</details>
+
 ## 2 · Modifíquenlo (15 min)
 
-Abran `plugin/skills/case-brief/SKILL.md`. Pueden editarlo a mano o pedírselo a Claude Code, que es lo más rápido:
+Pídanle a Claude, en la misma sesión de Desktop, que modifique `.claude/skills/case-brief/SKILL.md`. Como el archivo está en `.claude/`, les pedirá permiso para editarlo: acepten.
 
-> Modifica plugin/skills/case-brief/SKILL.md para que…
+> Modifica .claude/skills/case-brief/SKILL.md para que…
 
 Cuatro cambios, en orden:
 
@@ -44,13 +50,15 @@ Si quieren, renombren la carpeta de la skill (por ejemplo, `ficha-resolucion`) y
 
 ## 3 · Evalúenlo (5 min)
 
-Salgan (`/exit`), vuelvan a entrar y pidan la ficha de las tres resoluciones. Luego:
+Abran una sesión nueva en la misma carpeta (**Crear**), para que cargue la skill modificada, y pidan la ficha de las tres resoluciones. Luego:
 
 > Compara tus fichas con datos/gold_info_general.csv campo por campo.
 
 ¿Dónde falla? ¿El amparo de R3 quedó como una anulación completa o solo de la multa? Eso es lo que distingue una ficha útil de un resumen.
 
 ## Solución
+
+En Claude Desktop: **Personalización → Plugins → Descubrir**, marketplace `taller-cide`, instalen «Caso Competencia · solución». En la terminal (avanzado):
 
 `solucion/` tiene una versión modificada (skill `ficha-resolucion`):
 

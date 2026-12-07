@@ -25,7 +25,11 @@ Modificar un plugin es editar esos archivos. No hace falta programar.
 
 En Claude Desktop, con su cuenta de la API: **Personalización → Plugins → Descubrir → Agregar** y el repositorio de GitHub `benjov/taller-mcp-inegi`. Aparece el marketplace `taller-cide` con los seis plugins (original y solución de cada caso). En la terminal: `claude plugin marketplace add benjov/taller-mcp-inegi`.
 
-## Cómo correr un caso
+## Cómo trabajar un caso sin terminal
+
+En Claude Desktop, pestaña de código (`</>`): abran la carpeta del caso y elijan Haiku. Cada carpeta trae la skill original en `.claude/skills/`, así que se usa de inmediato (por ejemplo, `/case-brief datos/R2_COFECE_CNT_farmacias.pdf`). Para modificarla, pídanselo a Claude y aprueben el permiso; luego abran una sesión nueva para que cargue el cambio. Los pasos exactos están en el `LEEME.md` de cada caso.
+
+## Cómo correr un caso con terminal (avanzado)
 
 Necesitan **Claude Code** y su clave de la API de Claude en `ANTHROPIC_API_KEY` (Claude Code les pregunta la primera vez si quieren usarla: digan que sí). Lo que hagan se cobra en su cuenta de la API: agreguen `--model haiku` a cada comando `claude` para gastar menos.
 

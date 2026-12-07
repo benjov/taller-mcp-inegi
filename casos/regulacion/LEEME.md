@@ -13,20 +13,28 @@ La pregunta: ¿qué tiene que cambiar el centro para cumplir?
 
 ## 1 · Pruébenlo tal cual (5 min)
 
-```bash
-cd regulacion
-claude --plugin-dir plugin
-```
+**En Claude Desktop, sin terminal.** Abran la pestaña de código (`</>`), elijan la carpeta `casos/regulacion` y confíen en ella. Elijan Haiku en el selector de modelo para gastar menos. La skill original ya está en la carpeta (`.claude/skills/policy-diff/`), así que escriban:
 
 ```
-/caso-regulacion:policy-diff Compara datos/lineamientos_ia_FICTICIOS_2026.md contra datos/politica_interna_ia_FICTICIA_2025.md
+/policy-diff Compara datos/lineamientos_ia_FICTICIOS_2026.md contra datos/politica_interna_ia_FICTICIA_2025.md
 ```
 
 Observen: busca un índice de políticas en un perfil que no existe, piensa en el Federal Register y en *matters* de un despacho de EE. UU. La lógica (extraer requisitos, mapearlos, encontrar brechas) sí sirve.
 
+<details><summary>Con terminal (avanzado)</summary>
+
+```bash
+cd regulacion
+claude --plugin-dir plugin --model haiku
+/caso-regulacion:policy-diff Compara datos/lineamientos_ia_FICTICIOS_2026.md contra datos/politica_interna_ia_FICTICIA_2025.md
+```
+
+En la terminal pueden modificar `plugin/` y recargar con `/exit` y `claude --plugin-dir plugin`.
+</details>
+
 ## 2 · Modifíquenlo (15 min)
 
-Abran `plugin/skills/policy-diff/SKILL.md` y hagan, a mano o con Claude Code:
+Pídanle a Claude, en la misma sesión, que modifique `.claude/skills/policy-diff/SKILL.md`. Como está en `.claude/`, les pedirá permiso para editarlo: acepten. Los cambios:
 
 1. **Contexto.** En español y para México: la vigencia se verifica en el DOF; quiten el perfil y los *matter workspaces*; reciban los dos documentos como argumentos.
 2. **Ontología de la obligación.** Que cada artículo se descomponga en obligaciones con sujeto, obligación, plazo y condición.
@@ -36,6 +44,8 @@ Abran `plugin/skills/policy-diff/SKILL.md` y hagan, a mano o con Claude Code:
 
 ## 3 · Revísenlo (5 min)
 
+Abran una sesión nueva en la misma carpeta (**Crear**) para que cargue la skill modificada.
+
 Hay al menos tres brechas que un buen análisis no debe perder. No las anotamos aquí para que las busquen; están en el guion del presentador:
 
 - una de **alcance** (a quién aplica cada documento);
@@ -43,6 +53,8 @@ Hay al menos tres brechas que un buen análisis no debe perder. No las anotamos 
 - una obligación que la política tiene, pero **de forma voluntaria**.
 
 ## Solución
+
+En Claude Desktop: **Personalización → Plugins → Descubrir**, marketplace `taller-cide`, instalen «Caso Regulación · solución». En la terminal (avanzado):
 
 ```bash
 claude --plugin-dir solucion

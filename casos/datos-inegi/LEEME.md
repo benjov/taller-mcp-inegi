@@ -10,20 +10,28 @@ El archivo es una exportación de Norma+ Econ y tiene cuatro hojas: **Léeme**, 
 
 ## 1 · Pruébenlo tal cual (5 min)
 
-```bash
-cd datos-inegi
-claude --plugin-dir plugin
-```
+**En Claude Desktop, sin terminal.** Abran la pestaña de código (`</>`), elijan la carpeta `casos/datos-inegi` y confíen en ella. Elijan Haiku en el selector de modelo para gastar menos. La skill original ya está en la carpeta (`.claude/skills/explore-data/`), así que escriban:
 
 ```
-/caso-datos-inegi:explore-data datos/denue_coyoacan_farmacias_minisupers.xlsx
+/explore-data datos/denue_coyoacan_farmacias_minisupers.xlsx
 ```
 
 Observen: hace un perfil genérico y competente, pero no sabe qué es un estrato, puede tratar el personal estimado como empleo observado y su `.mcp.json` apunta a Snowflake, BigQuery y otros almacenes de datos.
 
+<details><summary>Con terminal (avanzado)</summary>
+
+```bash
+cd datos-inegi
+claude --plugin-dir plugin --model haiku
+/caso-datos-inegi:explore-data datos/denue_coyoacan_farmacias_minisupers.xlsx
+```
+
+En la terminal pueden modificar `plugin/` y recargar con `/exit` y `claude --plugin-dir plugin`.
+</details>
+
 ## 2 · Modifíquenlo (15 min)
 
-Abran `plugin/skills/explore-data/SKILL.md` y agreguen, a mano o con Claude Code:
+Pídanle a Claude, en la misma sesión, que modifique `.claude/skills/explore-data/SKILL.md`. Como está en `.claude/`, les pedirá permiso para editarlo: acepten. Lo que hay que agregar:
 
 1. **Ontología del DENUE.** La unidad es el establecimiento, no la empresa. Jerarquía del SCIAN (sector › subsector › rama › subrama › clase). Claves geográficas. El estrato es un rango, el personal estimado es su punto medio y el DENUE no tiene ventas.
 2. **Regla de cálculo.** Toda cifra se calcula con código (Python) que se ejecuta en la sesión; nada de memoria.
@@ -33,9 +41,13 @@ Abran `plugin/skills/explore-data/SKILL.md` y agreguen, a mano o con Claude Code
 
 ## 3 · Revísenlo (5 min)
 
+Abran una sesión nueva en la misma carpeta (**Crear**) para que cargue la skill modificada.
+
 ¿El IHH recalculado coincide con el de la hoja «Cálculo» (410 por establecimientos y 727 por personal estimado)? ¿El plugin dice que es un tamizaje y no un mercado relevante?
 
 ## Solución
+
+En Claude Desktop: **Personalización → Plugins → Descubrir**, marketplace `taller-cide`, instalen «Caso Datos del INEGI · solución». En la terminal (avanzado):
 
 ```bash
 claude --plugin-dir solucion
